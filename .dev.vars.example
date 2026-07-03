@@ -1,0 +1,11 @@
+# x402 payment facilitator wallet (Base Sepolia testnet) — DO NOT use a mainnet-funded wallet here.
+# Generate a fresh testnet-only mnemonic; fund its address with Base Sepolia ETH (for gas, if ever needed)
+# and Base Sepolia USDC via a faucet before testing live payments.
+WALLET_MNEMONIC="your twelve word testnet seed phrase here..."
+
+# Payout address that receives posted-message payments (Base Sepolia USDC)
+X402_PAY_TO="0x0000000000000000000000000000000000000000"
+
+# Enables dev-only behavior (the /debug-message payment bypass). Deployed
+# Workers get ENVIRONMENT="production" from wrangler.toml [vars] instead.
+ENVIRONMENT="development"

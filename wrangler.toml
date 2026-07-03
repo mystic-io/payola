@@ -1,0 +1,27 @@
+name = "payola"
+main = "src/index.ts"
+compatibility_date = "2026-07-03"
+compatibility_flags = ["nodejs_compat"]
+
+# Deployed Workers run as "production". Local dev overrides this via
+# .dev.vars (ENVIRONMENT="development"), which enables the debug route.
+[vars]
+ENVIRONMENT = "production"
+
+[[durable_objects.bindings]]
+name = "BOARD_ROOM"
+class_name = "BoardRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BoardRoom"]
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
